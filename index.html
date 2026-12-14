@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Michely Coimbra | Conservation GIS Portfolio</title>
+  <meta name="description" content="GIS portfolio of Michely Coimbra, geospatial scientist with a background in conservation biology.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f4ee;
+      --paper: #ffffff;
+      --ink: #1f2a24;
+      --muted: #5b6760;
+      --accent: #2f6b4f;
+      --accent-soft: #e3ece6;
+      --line: #dcdcd2;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Inter", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      font-size: 17px;
+    }
+    a { color: var(--accent); }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+    /* Navigation */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(246, 244, 238, 0.92);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 60px; }
+    nav .name { font-family: "Fraunces", serif; font-weight: 700; font-size: 1.1rem; color: var(--ink); text-decoration: none; }
+    nav ul { list-style: none; display: flex; gap: 24px; }
+    nav ul a { color: var(--muted); text-decoration: none; font-size: 0.95rem; font-weight: 500; }
+    nav ul a:hover { color: var(--accent); }
+
+    /* Hero */
+    header { padding: 88px 0 64px; }
+    .eyebrow { text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.8rem; font-weight: 600; color: var(--accent); }
+    h1 { font-family: "Fraunces", serif; font-size: clamp(2.4rem, 6vw, 3.8rem); line-height: 1.1; margin: 12px 0 20px; font-weight: 700; }
+    .lead { font-size: 1.2rem; color: var(--muted); max-width: 640px; }
+    .buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .btn {
+      display: inline-block; padding: 11px 22px; border-radius: 6px;
+      font-weight: 600; font-size: 0.95rem; text-decoration: none;
+      border: 1.5px solid var(--accent);
+    }
+    .btn.primary { background: var(--accent); color: #fff; }
+    .btn.secondary { color: var(--accent); background: transparent; }
+    .btn:hover { opacity: 0.88; }
+
+    /* Sections */
+    section { padding: 64px 0; border-top: 1px solid var(--line); }
+    h2 { font-family: "Fraunces", serif; font-size: 2rem; margin-bottom: 8px; font-weight: 700; }
+    .section-intro { color: var(--muted); margin-bottom: 36px; max-width: 640px; }
+
+    /* Projects */
+    .project {
+      background: var(--paper); border: 1px solid var(--line); border-radius: 10px;
+      overflow: hidden; margin-bottom: 32px;
+    }
+    .project iframe { display: block; width: 100%; height: 560px; border: 0; background: var(--accent-soft); }
+    .project-body { padding: 24px 28px 28px; }
+    .project h3 { font-family: "Fraunces", serif; font-size: 1.5rem; margin-bottom: 6px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
+    .tag { background: var(--accent-soft); color: var(--accent); font-size: 0.8rem; font-weight: 600; padding: 3px 10px; border-radius: 999px; }
+    .project p { color: var(--muted); }
+    .project .links { margin-top: 16px; font-weight: 600; font-size: 0.95rem; }
+
+    /* Smaller project cards, for when you add more projects */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+    .card { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+    .card img { display: block; width: 100%; height: 210px; object-fit: cover; }
+    .card .project-body { padding: 20px 22px 24px; }
+    .card h3 { font-size: 1.2rem; }
+
+    /* About */
+    .about-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; }
+    .about-grid p + p { margin-top: 14px; }
+    .facts { list-style: none; }
+    .facts li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .facts li:first-child { padding-top: 0; }
+    .facts strong { display: block; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
+
+    /* Skills */
+    .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+    .skill-box { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 22px; }
+    .skill-box h3 { font-size: 1rem; margin-bottom: 8px; }
+    .skill-box p { color: var(--muted); font-size: 0.95rem; }
+
+    /* Footer */
+    footer { padding: 56px 0 72px; border-top: 1px solid var(--line); }
+    footer .contact-links { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 16px; font-weight: 600; }
+
+    @media (max-width: 760px) {
+      nav ul { gap: 14px; }
+      nav ul li.hide-sm { display: none; }
+      header { padding: 56px 0 40px; }
+      .about-grid { grid-template-columns: 1fr; gap: 28px; }
+      .project iframe { height: 440px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="wrap">
+      <a class="name" href="#">Michely Coimbra</a>
+      <ul>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#about">About</a></li>
+        <li class="hide-sm"><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header>
+    <div class="wrap">
+      <p class="eyebrow">Conservation GIS · Spatial Ecology</p>
+      <h1>Mapping wildlife,<br>habitat, and change.</h1>
+      <p class="lead">I'm a geospatial scientist with a background in conservation biology. I use GIS, remote sensing, and drones to answer ecological questions and turn them into maps people can use.</p>
+      <div class="buttons">
+        <a class="btn primary" href="#projects">See my work</a>
+        <a class="btn secondary" href="resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="projects">
+    <div class="wrap">
+      <h2>Projects</h2>
+      <p class="section-intro">Selected work from my M.S. in Geospatial Information Science and Technology at NC State and my research in conservation biology.</p>
+
+      <!-- FEATURED PROJECT: an ArcGIS StoryMap embedded on the page -->
+      <article class="project">
+        <iframe
+          src="https://storymaps.arcgis.com/stories/17b8594c6b7243c4b3345fa49d74c87a"
+          title="Coyotes in the City, an ArcGIS StoryMap"
+          loading="lazy"
+          allowfullscreen
+          allow="geolocation"></iframe>
+        <div class="project-body">
+          <h3>Coyotes in the City</h3>
+          <div class="tags">
+            <span class="tag">ArcGIS StoryMaps</span>
+            <span class="tag">Urban wildlife</span>
+            <span class="tag">2026</span>
+          </div>
+          <p>Mapping the expansion of an urban predator.</p>
+          <!-- Add 1-2 sentences here: the data you used, the analysis, and what you found. -->
+          <p class="links"><a href="https://storymaps.arcgis.com/stories/17b8594c6b7243c4b3345fa49d74c87a" target="_blank" rel="noopener">Open the full story &rarr;</a></p>
+        </div>
+      </article>
+
+      <!--
+        MORE PROJECTS: to add a project as a smaller card with an image,
+        upload the image to your repository (for example images/wetland-map.png),
+        then copy this block inside the grid below and fill it in.
+
+        <article class="card">
+          <img src="images/wetland-map.png" alt="Short description of the map">
+          <div class="project-body">
+            <h3>Project title</h3>
+            <div class="tags">
+              <span class="tag">ArcGIS Pro</span>
+              <span class="tag">Remote sensing</span>
+            </div>
+            <p>One or two sentences: the question, the data, and what you found.</p>
+            <p class="links"><a href="LINK">View project &rarr;</a></p>
+          </div>
+        </article>
+      -->
+      <div class="grid">
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about-grid">
+      <div>
+        <h2>About</h2>
+        <p>My path into GIS started in the field. From 2016 to 2019 I worked as a road ecology technician in Minas Gerais, Brazil, where I helped build a spatial database of more than 20,000 wildlife road-mortality records and map the hot spots where animals were most at risk. That work showed me how much a good map can do for conservation.</p>
+        <p>Since then I've researched pollinators at NC State and Wake Tech, earned a B.S. in Fisheries, Wildlife, and Conservation Biology, and started a master's in Geospatial Information Science and Technology. I'm looking for GIS roles in conservation, wildlife, and natural resource management.</p>
+      </div>
+      <ul class="facts">
+        <li><strong>Education</strong>M.S. Geospatial Information Science and Technology, NC State (expected May 2027)<br>B.S. Fisheries, Wildlife, and Conservation Biology, NC State (2025)</li>
+        <li><strong>Based in</strong>Raleigh, North Carolina</li>
+        <li><strong>Publication</strong><em>Bulletin of the Ecological Society of America</em> 100(1), 2019</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <h2>Skills</h2>
+      <p class="section-intro">The tools and methods I use most.</p>
+      <div class="skills">
+        <div class="skill-box">
+          <h3>GIS and remote sensing</h3>
+          <p>ArcGIS Pro, ArcGIS Online, StoryMaps, QGIS, GRASS GIS, Google Earth Engine</p>
+        </div>
+        <div class="skill-box">
+          <h3>Drones (UAS)</h3>
+          <p>Flight planning and photogrammetry in Agisoft Metashape</p>
+        </div>
+        <div class="skill-box">
+          <h3>Spatial analysis</h3>
+          <p>Suitability modeling, hot-spot analysis, overlay and proximity analysis</p>
+        </div>
+        <div class="skill-box">
+          <h3>Programming</h3>
+          <p>Python, R, JavaScript, Arcade</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <div class="wrap">
+      <h2>Get in touch</h2>
+      <p class="section-intro">I'm open to GIS internships and jobs in conservation and natural resources.</p>
+      <div class="contact-links">
+        <a href="mailto:mrcoimbr@ncsu.edu">Email</a>
+        <a href="https://linkedin.com/in/michely-coimbra" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/michely-coimbra" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
